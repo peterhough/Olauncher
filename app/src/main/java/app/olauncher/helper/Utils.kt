@@ -398,8 +398,8 @@ suspend fun setWallpaper(appContext: Context, url: String): Boolean {
         val scaledBitmap = getWallpaperBitmap(originalImageBitmap, width, height)
 
         try {
+            // PeteOS fork: daily wallpaper changes home screen only, not lock screen.
             wallpaperManager.setBitmap(scaledBitmap, null, false, WallpaperManager.FLAG_SYSTEM)
-            wallpaperManager.setBitmap(scaledBitmap, null, false, WallpaperManager.FLAG_LOCK)
         } catch (e: Exception) {
             return@withContext false
         }
